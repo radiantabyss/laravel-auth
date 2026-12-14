@@ -17,6 +17,10 @@ class User extends Model implements AuthenticatableContract, AuthorizableContrac
         'password',
     ];
 
+    protected $casts = [
+        'is_active' => 'boolean',
+    ];
+
     public function log($type, $message = '') {
         $country = '';
         $ip = $_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['REMOTE_ADDR'];
