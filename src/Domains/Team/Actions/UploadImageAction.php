@@ -26,7 +26,7 @@ class UploadImageAction extends Action
 
         //make folder if not exists
         if ( !file_exists($path) ) {
-            mkdir($path, 0777);
+            mkdir($path, 0777, true);
         }
 
         //upload

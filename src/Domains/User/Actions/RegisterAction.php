@@ -18,6 +18,10 @@ class RegisterAction extends Action
             return Response::error($validation);
         }
 
+        //the team's name, when the form asks for one
+        $team_name = isset($data['team_name']) ? trim($data['team_name']) : 'My Team';
+        unset($data['team_name']);
+
         //transform data and insert
         $data = ClassName::Transformer('User\RegisterTransformer')::run($data);
         $meta = $data['meta'] ?? [];
@@ -38,7 +42,7 @@ class RegisterAction extends Action
         $team = ClassName::Model('Team')::create([
             'created_by' => $item->id,
             'uuid' => \Str::uuid(),
-            'name' => 'My Team',
+            'name' => $team_name,
         ]);
 
         //insert user in own team

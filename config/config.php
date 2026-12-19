@@ -4,6 +4,9 @@ return [
     'activation_required' => false,
     'use_teams' => true,
     'team_roles' => ['admin', 'member'],
+
+    //how long an invite link works, as strtotime takes it. resending starts it over
+    'invite_expires_in' => '+2 hours',
     'country_guesser_installed' => false,
 
     'mail_subjects' => [

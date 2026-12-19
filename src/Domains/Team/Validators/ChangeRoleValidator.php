@@ -19,6 +19,11 @@ class ChangeRoleValidator
             return $validator->messages();
         }
 
+        //validate role: only one a member may have, never owner
+        if ( !in_array($data['role'], config('ra-auth.team_roles')) ) {
+            return 'Role is invalid.';
+        }
+
         $item = ClassName::Model('TeamMember')::where('id', $data['id'])
             ->where('team_id', $team_id)
             ->where('role', '!=', 'owner')

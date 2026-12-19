@@ -34,7 +34,7 @@ class InviteTransformer
                 'email' => $email,
                 'role' => $data['role'],
                 'code' => \Str::random(30),
-                'expires_at' => date('Y-m-d H:i:s', strtotime('+2 hours')),
+                'expires_at' => date('Y-m-d H:i:s', strtotime(config('ra-auth.invite_expires_in'))),
             ];
         }
 
